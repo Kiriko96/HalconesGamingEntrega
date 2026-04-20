@@ -1,0 +1,295 @@
+/* =========================================
+   VARIABLES Y FONDO NEÓN FLOTANTE
+   ========================================= */
+/* =========================================
+   VARIABLES Y FONDO NEÓN
+   ========================================= */
+:root {
+    --primary-glow: #4895ef;
+    --secondary-glow: #4cc9f0;
+    --danger-accent: #f72585;
+    --dark-bg: #050505; 
+    --card-bg: rgba(15, 15, 15, 0.9);
+    --text-main: #ffffff;
+}
+
+body.halcones-layout {
+    background-color: var(--dark-bg);
+    background-image: 
+        radial-gradient(circle at 15% 15%, rgba(72, 149, 239, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(247, 37, 133, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(76, 201, 240, 0.08) 0%, transparent 60%);
+    background-attachment: fixed;
+    color: var(--text-main);
+    font-family: 'Rajdhani', sans-serif;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* =========================================
+   ESTRUCTURA HUD (3 COLUMNAS)
+   ========================================= */
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    width: 350px;
+    padding: 3rem 2rem;
+    background: rgba(10, 10, 10, 0.8);
+    border-right: 1px solid rgba(72, 149, 239, 0.2);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.admin-content {
+    flex-grow: 1;
+    padding: 3rem 5rem;
+    max-width: 1450px; 
+    margin: 0 auto;
+}
+
+.admin-sidebar-right {
+    width: 320px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================================
+   NUEVA NAVEGACIÓN SUPERIOR ALINEADA
+   ========================================= */
+.top-nav-gamer {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.btn-top-nav {
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: 0.3s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-top-nav:hover {
+    border-color: var(--primary-glow);
+    box-shadow: 0 0 15px rgba(72, 149, 239, 0.4);
+    color: white;
+}
+
+.btn-blue-glow {
+    border: 2px solid var(--primary-glow);
+    box-shadow: 0 0 15px rgba(72, 149, 239, 0.6);
+}
+
+.btn-nav-active {
+    border: 2px solid #ff0000 !important;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+    background: rgba(255, 0, 0, 0.1) !important;
+}
+
+/* COMPONENTES HUD (TABLAS Y BOTONES)*/
+.main-title-gamer {
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 0 15px var(--primary-glow);
+}
+
+.neon-table-frame {
+    position: relative;
+    padding: 4px;
+    background: #000;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.neon-table-frame::before {
+    content: "";
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: conic-gradient(transparent, #4895ef, #f72585, #44ff66, transparent);
+    animation: neon-flow 4s linear infinite;
+    z-index: 1;
+}
+
+.neon-table-frame::after {
+    content: "";
+    position: absolute; inset: 3px;
+    background: #111;
+    border-radius: 12px;
+    z-index: 2;
+}
+
+.admin-table-hud {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    color: white;
+    border-collapse: collapse;
+}
+
+.admin-table-hud th {
+    color: var(--secondary-glow);
+    text-transform: uppercase;
+    padding: 20px;
+}
+
+.admin-table-hud td { padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+@keyframes neon-flow { 100% { transform: rotate(360deg); } }
+
+/* Botones Gamer */
+.btn-gamer {
+    background: linear-gradient(90deg, var(--primary-glow), var(--danger-accent));
+    color: white;
+    font-weight: 700;
+    text-transform: uppercase;
+    border: none;
+    transition: 0.4s;
+}
+
+btn-gamer-success {
+    background: linear-gradient(45deg, #138086, #44ff66) !important;
+    border: none !important;
+    color: black !important;
+    font-weight: bold;
+    box-shadow: 0 0 15px rgba(68, 255, 102, 0.4);
+    transition: 0.3s;
+}
+
+.btn-gamer:hover {
+    box-shadow: 0 0 30px var(--primary-glow);
+    transform: scale(1.02);
+}
+
+.btn-action-hud {
+    padding: 6px 15px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.btn-edit-hud { color: #4cc9f0; border: 1px solid #4cc9f0; background: transparent; }
+.btn-delete-hud { color: #f72585; border: 1px solid #f72585; background: transparent; }
+
+/* 
+   ESTILOS ESPECÍFICOS DEL LOGIN (WELCOME) */
+
+.login-gamer-container {
+    background: rgba(10, 10, 10, 0.9);
+    border: 1px solid rgba(72, 149, 239, 0.3);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+}
+
+.label-hud {
+    color: var(--secondary-glow);
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.input-gamer {
+    background: rgba(0, 0, 0, 0.5) !important;
+    border: 1px solid rgba(72, 149, 239, 0.4) !important;
+    color: white !important;
+    padding: 12px 20px !important;
+    border-radius: 10px !important;
+    transition: 0.3s;
+}
+
+.input-gamer:focus {
+    border-color: var(--primary-glow) !important;
+    box-shadow: 0 0 15px rgba(72, 149, 239, 0.3) !important;
+}
+
+.social-icon {
+    width: 35px; /* Esto evita que se vean gigantes como en tu captura */
+    height: 35px;
+    object-fit: contain;
+    filter: grayscale(1) brightness(0.8);
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.social-icon:hover {
+    filter: grayscale(0) drop-shadow(0 0 8px var(--primary-glow));
+    transform: translateY(-5px);
+}
+
+.halcon-bienvenida img {
+    max-width: 90%;
+    filter: drop-shadow(0 0 20px rgba(72, 149, 239, 0.4));
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* =========================================
+   FORMULARIO DE REGISTRO
+   ========================================= */
+
+/* Forzamos a que el formulario se vea por encima del fondo oscuro del neon-frame */
+.neon-table-frame form {
+    position: relative;
+    z-index: 5; /* Por encima del background #111 */
+}
+
+/* Aseguramos que las etiquetas se vean claras */
+.neon-table-frame .label-hud {
+    color: var(--secondary-glow) !important;
+    text-shadow: 0 0 8px rgba(76, 201, 240, 0.4);
+}
+
+/* Corregimos el botón de éxito que tenía un error de sintaxis en tu archivo (le faltaba el punto) */
+.btn-gamer-success {
+    background: linear-gradient(45deg, #138086, #44ff66) !important;
+    border: none !important;
+    color: black !important;
+    font-weight: bold;
+    box-shadow: 0 0 15px rgba(68, 255, 102, 0.4);
+    transition: 0.3s;
+}
+
+.btn-gamer-success:hover {
+    box-shadow: 0 0 25px rgba(68, 255, 102, 0.7);
+    transform: scale(1.02);
+}
+
+/* Estilo para los textos informativos dentro del formulario oscuro */
+.form-text.text-white-50 {
+    color: rgba(255, 255, 255, 0.6) !important;
+    font-style: italic;
+}
+
+/* Ajuste para que los selects no se vean negros sobre negro al abrirse */
+select.input-gamer option {
+    background-color: #111 !important;
+    color: white !important;
+}
